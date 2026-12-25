@@ -1,0 +1,21 @@
+{
+  "name": "minard.prolegoma.com-backend",
+  "version": "0.1.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy-dev": "rsync -aP --delete ./ jericso@dev.prolegoma.com:/opt/dev.prolegoma.com:3005"
+  },
+  "keywords": [],
+  "author": "Jason Ericson",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "pg": "^8.23.1"
+  }
+}
