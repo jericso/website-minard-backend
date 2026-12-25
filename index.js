@@ -5,7 +5,18 @@ const { rateLimit } = require('express-rate-limit');
 const pg = require('pg');
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1); // behind nginx, so req.ip is the real client and the rate limit works
+
+for (const name of [
+  'MINARD_PROLEGOMA_BACKEND_PORT',
+  'DO_MODEL_ACCESS_KEY',
+  'DO_INFERENCE_BASE_URL',
+  'DO_INFERENCE_EMBEDDING_MODEL',
+  'DATABASE_URL',
+]) {
+  if (!process.env[name]) throw new Error(`${name} is not set`);
+}
 
 const port = process.env.MINARD_PROLEGOMA_BACKEND_PORT;
 const doInferenceApiKey = process.env.DO_MODEL_ACCESS_KEY;
@@ -34,6 +45,7 @@ const pool = new pg.Pool({
   connectionString: doDBUrl.toString(),
   max: 4,
   connectionTimeoutMillis: 10_000,
+  statement_timeout: 10_000,
   ssl: { rejectUnauthorized: false }, // encrypted, but the server's certificate isn't verified
 });
 pool.on('error', (err) => console.error('idle db client error:', err));
@@ -229,7 +241,6 @@ app.use((err, req, res, next) => {
   res.status(status).json({ error });
 });
 
-app.listen(port, (err) => {
-  if (err) throw err;
+app.listen(port, '127.0.0.1', () => {
   console.log(`Backend running on port ${port}`);
 });
