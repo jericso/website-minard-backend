@@ -8,7 +8,7 @@
     "deploy-dev": "rsync -aP --delete ./ jericso@dev.prolegoma.com:/opt/dev.prolegoma.com:3005"
   },
   "keywords": [],
-  "author": "Jason Ericson",
+  "author": "Jason Lloyd",
   "license": "ISC",
   "description": "",
   "dependencies": {
