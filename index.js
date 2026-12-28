@@ -1,6 +1,5 @@
 require('dotenv').config();
 const express = require('express');
-const cors = require('cors');
 const { rateLimit } = require('express-rate-limit');
 const pg = require('pg');
 
@@ -23,14 +22,6 @@ const doInferenceApiKey = process.env.DO_MODEL_ACCESS_KEY;
 const doInferenceBaseUrl = process.env.DO_INFERENCE_BASE_URL;
 const doInferenceEmbeddingModel = process.env.DO_INFERENCE_EMBEDDING_MODEL;
 const doDBUrl = new URL(process.env.DATABASE_URL);
-
-app.use(
-  cors({
-    origin: 'https://minard.prolegoma.com',
-    methods: ['POST'],
-    allowedHeaders: ['Content-Type'],
-  }),
-);
 
 const passageLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
